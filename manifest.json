@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "HelpBot",
+  "version": "1.0",
+  "description": "Smart form assistant",
+  "permissions": ["activeTab", "scripting", "tabs", "storage", "webNavigation"],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["page-bridge.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "config.js",
+        "core/scanner.js",
+        "bot/conversation.js",
+        "core/injector.js"
+      ],
+      "css": ["ui/style.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

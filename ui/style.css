@@ -1,0 +1,533 @@
+#helpbot-panel {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 360px;
+  height: 520px;
+  background: #f0f0e8;
+  border-radius: 0px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  z-index: 999998;
+  font-family: Tahoma, Arial, Helvetica, Geneva, Swiss, sans-serif;
+  overflow: hidden;
+  border: 2px solid #6a8db5;
+}
+
+#helpbot-header {
+  background: linear-gradient(180deg, #4a7fb5 0%, #2a5a8a 100%);
+  padding: 6px 10px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 2px solid #1a4a7a;
+}
+
+#helpbot-header-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+#helpbot-header-text {
+  flex: 1;
+}
+
+#helpbot-header-title {
+  font-weight: bold;
+  font-size: 12px;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+#helpbot-header-subtitle {
+  font-size: 10px;
+  opacity: 0.85;
+  margin-top: 1px;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+#helpbot-close {
+  cursor: pointer;
+  font-size: 14px;
+  opacity: 0.9;
+  padding: 2px 6px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 2px;
+  flex-shrink: 0;
+  font-family: Tahoma, sans-serif;
+}
+
+#helpbot-close:hover {
+  background: rgba(0,0,0,0.4);
+  opacity: 1;
+}
+
+#helpbot-messages {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #f5f5ee;
+}
+
+#helpbot-files-list {
+  overscroll-behavior: contain;
+}
+
+.helpbot-msg-bot {
+  background: #dde8f5;
+  color: #1a1a1a;
+  padding: 8px 12px;
+  border-radius: 0px;
+  font-size: 11px;
+  max-width: 88%;
+  line-height: 1.5;
+  border: 1px solid #b0c4de;
+  border-left: 3px solid #2a5a8a;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+.helpbot-msg-user {
+  background: #e8f0e8;
+  color: #1a1a1a;
+  padding: 8px 12px;
+  border-radius: 0px;
+  font-size: 11px;
+  max-width: 88%;
+  align-self: flex-end;
+  line-height: 1.5;
+  border: 1px solid #90b090;
+  border-right: 3px solid #3a7a3a;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+.helpbot-msg-success {
+  background: #d4edda;
+  color: #155724;
+  padding: 10px 12px;
+  border-radius: 0px;
+  font-size: 11px;
+  text-align: center;
+  border: 1px solid #90c090;
+  font-weight: bold;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+.helpbot-msg-error {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 8px 12px;
+  border-radius: 0px;
+  font-size: 11px;
+  text-align: center;
+  border: 1px solid #f5c6cb;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+.helpbot-typing {
+  background: #dde8f5;
+  color: #666;
+  padding: 8px 12px;
+  font-size: 11px;
+  max-width: 88%;
+  border: 1px solid #b0c4de;
+  font-style: italic;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+#helpbot-input-area {
+  padding: 8px 10px;
+  background: #e0e8f0;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border-top: 2px solid #6a8db5;
+}
+
+#helpbot-input {
+  flex: 1;
+  padding: 5px 8px;
+  border-radius: 0px;
+  border: 1px solid #6a8db5;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-size: 11px;
+  outline: none;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+#helpbot-input:focus {
+  border-color: #2a5a8a;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+#helpbot-input::placeholder {
+  color: #999;
+  font-style: italic;
+}
+
+#helpbot-upload-btn {
+  background: linear-gradient(180deg, #5a9fd4 0%, #2a6aaa 100%);
+  color: white;
+  border: 1px solid #1a4a8a;
+  border-radius: 2px;
+  width: 30px;
+  height: 26px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#helpbot-upload-btn:hover {
+  background: linear-gradient(180deg, #6aafde 0%, #3a7aba 100%);
+}
+
+#helpbot-upload-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#helpbot-attach-btn {
+  background: linear-gradient(180deg, #e0e8f0 0%, #c8d8e8 100%);
+  color: #1a4a8a;
+  border: 1px solid #6a8db5;
+  border-radius: 2px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: bold;
+  font-family: Tahoma, Arial, sans-serif;
+  flex-shrink: 0;
+}
+
+#helpbot-attach-btn:hover {
+  background: linear-gradient(180deg, #e8f0f8 0%, #d0e0f0 100%);
+}
+
+#helpbot-attach-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+#helpbot-send {
+  background: linear-gradient(180deg, #5a9fd4 0%, #2a6aaa 100%);
+  color: white;
+  border: 1px solid #1a4a8a;
+  border-radius: 2px;
+  width: 60px;
+  height: 26px;
+  cursor: pointer;
+  font-size: 11px;
+  font-family: Tahoma, Arial, sans-serif;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#helpbot-send:hover {
+  background: linear-gradient(180deg, #6aafde 0%, #3a7aba 100%);
+}
+
+#helpbot-send:active {
+  background: linear-gradient(180deg, #2a6aaa 0%, #5a9fd4 100%);
+}
+
+#helpbot-messages::-webkit-scrollbar { width: 12px; }
+#helpbot-messages::-webkit-scrollbar-track {
+  background: #d0d8e0;
+  border: 1px solid #b0b8c0;
+}
+#helpbot-messages::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8ab0d0, #5a80a0);
+  border: 1px solid #4a7090;
+}
+
+#helpbot-settings-btn {
+  cursor: pointer;
+  font-size: 14px;
+  opacity: 0.9;
+  padding: 2px 6px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 2px;
+  flex-shrink: 0;
+  font-family: Tahoma, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#helpbot-settings-btn:hover {
+  background: rgba(0,0,0,0.4);
+  opacity: 1;
+}
+
+#helpbot-settings-view {
+  display: none; 
+  flex: 1;
+  padding: 15px;
+  background: #f0f0e8;
+  flex-direction: column;
+  gap: 12px;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 11px;
+  border-bottom: 1px solid #6a8db5;
+}
+
+.helpbot-settings-title {
+  font-weight: bold;
+  font-size: 12px;
+  color: #2a5a8a;
+  border-bottom: 1px solid #6a8db5;
+  padding-bottom: 5px;
+  margin-bottom: 5px;
+}
+
+.helpbot-settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.helpbot-settings-label {
+  font-weight: bold;
+  color: #333333;
+}
+
+.helpbot-settings-input {
+  padding: 5px 8px;
+  border: 1px solid #6a8db5;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-size: 11px;
+  outline: none;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+.helpbot-settings-input:focus {
+  border-color: #2a5a8a;
+}
+
+.helpbot-settings-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+.helpbot-settings-save {
+  background: linear-gradient(180deg, #5a9fd4 0%, #2a6aaa 100%);
+  color: white;
+  border: 1px solid #1a4a8a;
+  border-radius: 2px;
+  padding: 5px 12px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: bold;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+.helpbot-settings-save:hover {
+  background: linear-gradient(180deg, #6aafde 0%, #3a7aba 100%);
+}
+
+.helpbot-settings-status {
+  font-style: italic;
+  color: #666;
+}
+
+.helpbot-settings-status.success {
+  color: #2a7a2a;
+  font-weight: bold;
+}
+
+.helpbot-settings-status.error {
+  color: #721c24;
+  font-weight: bold;
+}
+
+#helpbot-file-upload-area {
+  padding: 8px 10px;
+  background: #f0f0e8;
+  border-bottom: 1px solid #6a8db5;
+  flex-shrink: 0;
+  display: none;
+}
+
+#helpbot-file-upload-area.show {
+  display: block;
+}
+
+#helpbot-file-upload-area-label {
+  font-size: 12px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 6px;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+#helpbot-file-input {
+  width: 100%;
+  padding: 6px;
+  margin-bottom: 6px;
+  border: 1px solid #6a8db5;
+  background: white;
+  font-size: 11px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+#helpbot-file-input:focus {
+  border-color: #2a5a8a;
+  outline: none;
+}
+
+#helpbot-file-send {
+  width: 100%;
+  padding: 6px 8px;
+  background: linear-gradient(180deg, #5a9fd4 0%, #2a6aaa 100%);
+  color: white;
+  border: 1px solid #1a4a8a;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+#helpbot-file-send:hover {
+  background: linear-gradient(180deg, #6aafde 0%, #3a7aba 100%);
+}
+
+#helpbot-file-send:active {
+  background: linear-gradient(180deg, #2a6aaa 0%, #5a9fd4 100%);
+}
+
+#helpbot-main-bubble {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #4a7fb5 0%, #2a5a8a 100%);
+  border: 2px solid #1a4a7a;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 999997;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+}
+
+#helpbot-main-bubble:hover {
+  background: linear-gradient(180deg, #5a9fd4 0%, #3a6aaa 100%);
+}
+
+#helpbot-main-panel {
+  position: fixed;
+  bottom: 82px;
+  left: 20px;
+  width: 340px;
+  height: 460px;
+  background: #f0f0e8;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  z-index: 999997;
+  font-family: Tahoma, Arial, Helvetica, Geneva, Swiss, sans-serif;
+  overflow: hidden;
+  border: 2px solid #6a8db5;
+}
+
+#helpbot-main-header {
+  background: linear-gradient(180deg, #4a7fb5 0%, #2a5a8a 100%);
+  padding: 6px 10px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 2px solid #1a4a7a;
+}
+
+#helpbot-main-close {
+  cursor: pointer;
+  font-size: 14px;
+  opacity: 0.9;
+  padding: 2px 6px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 2px;
+  flex-shrink: 0;
+  font-family: Tahoma, sans-serif;
+}
+
+#helpbot-main-close:hover {
+  background: rgba(0,0,0,0.4);
+  opacity: 1;
+}
+
+#helpbot-main-messages {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #f5f5ee;
+  white-space: pre-line;
+}
+
+#helpbot-main-input-area {
+  padding: 8px 10px;
+  background: #e0e8f0;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border-top: 2px solid #6a8db5;
+}
+
+#helpbot-main-input {
+  flex: 1;
+  padding: 5px 8px;
+  border-radius: 0px;
+  border: 1px solid #6a8db5;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-size: 11px;
+  outline: none;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+#helpbot-main-input:focus {
+  border-color: #2a5a8a;
+}
+
+#helpbot-main-send {
+  background: linear-gradient(180deg, #5a9fd4 0%, #2a6aaa 100%);
+  color: white;
+  border: 1px solid #1a4a8a;
+  border-radius: 2px;
+  width: 44px;
+  height: 26px;
+  cursor: pointer;
+  font-size: 11px;
+  font-family: Tahoma, Arial, sans-serif;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+#helpbot-main-send:hover {
+  background: linear-gradient(180deg, #6aafde 0%, #3a7aba 100%);
+}
